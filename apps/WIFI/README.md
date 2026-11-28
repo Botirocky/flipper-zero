@@ -1,59 +1,56 @@
 # WiFi Recon (ESP) — Flipper Zero + ESP32
 
-A Flipper rádiója **nem tud WiFi-t (és BLE-t) szkennelni** — a stock és a Momentum
-firmware HAL-ja is csak peripheral/advertiser módot tesz elérhetővé. Ezért a tényleges
-scant egy külső **ESP32** végzi, és UART-on átküldi a Flippernek, ami listázza.
+The Flipper radio **cannot scan WiFi (or BLE)**. The HAL in both the stock and the Momentum firmware only exposes peripheral/advertiser mode. So an external **ESP32** does the scan and sends the results to the Flipper over UART, and the Flipper lists them.
 
-## Részek
+## Parts
 
-| Fájl | Hol fut | Mit csinál |
+| File | Runs on | What it does |
 |------|---------|-----------|
-| `wifi_recon.fap` / `wifi_recon.c` | Flipper Zero | UART-ot olvas, parse-ol, RSSI szerint listáz, detail nézet |
-| `wifi_recon_flipper.ino` | ESP32 (`esp/wifi_recon_flipper/`) | `WiFi.scanNetworks()` ciklus, eredmény UART-ra |
+| `wifi_recon.fap` / `wifi_recon.c` | Flipper Zero | Reads UART, parses, lists by RSSI, detail view |
+| `wifi_recon_flipper.ino` | ESP32 | `WiFi.scanNetworks()` loop, sends results over UART |
 
-## Bekötés
+## Wiring
 
 ```
 ESP32 GPIO17 (TX2) ──►  Flipper pin 14 (RX)
 ESP32 GPIO16 (RX2) ◄──  Flipper pin 13 (TX)
-ESP32 GND          ───  Flipper pin 8 vagy 18 (GND)
+ESP32 GND          ───  Flipper pin 8 or 18 (GND)
 ```
 
-- Az ESP-t a **saját USB-jéről** tápláld, csak a GND legyen közös.
-- Mindkét oldal 3.3 V logika — nincs szükség szintilleszt6re.
-- Baud: **115200**, mindkét oldalon.
+- Power the ESP32 from **its own USB**. Only GND is shared.
+- Both sides use 3.3 V logic, so no level shifter is needed.
+- Baud rate: **115200** on both sides.
 
-## Soros protokoll (ESP → Flipper, `\n` sorvég)
+## Serial protocol (ESP → Flipper, `\n` line endings)
 
 ```
 START
 AP\t<rssi>\t<ch>\t<enc>\t<bssid>\t<ssid>
-... (hálózatonként egy sor)
+... (one line per network)
 END
 ```
 
 - `enc` = ESP32 `wifi_auth_mode_t` (0=Open, 1=WEP, 2=WPA, 3=WPA2, 4=WPA/2, 6=WPA3, ...)
-- A Flipper **OK** gombra `s`-t küld vissza → azonnali újrascan.
+- The **OK** button on the Flipper sends `s` back, which starts a new scan immediately.
 
-## Telepítés a Flipperre
+## Install on the Flipper
 
-A `.fap`-ot másold az SD-kártyára: `SD:/apps/GPIO/wifi_recon.fap`
-(qFlipper / lab.flipper.net / `./fbt launch APPSRC=applications_user/wifi_recon`).
+Copy the `.fap` to the SD card: `SD:/apps/GPIO/wifi_recon.fap` (with qFlipper, lab.flipper.net or `./fbt launch APPSRC=applications_user/wifi_recon`).
 
-Az appot a Momentum firmware-rel fordítottam:
+Build it with the Momentum firmware:
+
 ```
 cd ~/Momentum-Firmware
 ./fbt fap_wifi_recon
 # -> build/f7-firmware-C/.extapps/wifi_recon.fap
 ```
 
-## ESP32 feltöltés (Arduino IDE)
+## Upload to the ESP32 (Arduino IDE)
 
-1. Nyisd meg: `esp/wifi_recon_flipper/wifi_recon_flipper.ino`
-2. Board: az ESP32-d (pl. „ESP32 Dev Module")
-3. Upload, majd a soros monitorban (115200) látod a `[scan] N halozat elkuldve` sorokat.
+1. Open `wifi_recon_flipper.ino`.
+2. Board: your ESP32 (for example "ESP32 Dev Module").
+3. Upload. The serial monitor (115200) shows `[scan] N halozat elkuldve` lines.
 
-## Csak saját környezet!
+## Your own network only
 
-Passzív WiFi-felmérés a **saját** hálózatodról és a saját laborodban. A cél a saját
-környezet feltérképezése és keményítése (lásd a tervezett lab-riportot).
+This is a passive WiFi survey of **your own** network and lab, to map and harden your own environment.

@@ -1,44 +1,41 @@
-# Saját Flipper Zero appok
+# My Flipper Zero apps
 
-Forrás: `~/Momentum-Firmware/applications_user/<app>/`, másolat (forrás + `.fap`) itt, kategóriánként.
-A Flipperen magyar, ékezet nélküli feliratok (a gyári betűkészlet csak ASCII).
+Source code and prebuilt `.fap` files, grouped by category. The on-screen texts are in Hungarian without accents, because the stock font is ASCII only.
 
-| App | Hol van a Flipperen | Mit tud |
+| App | Where on the Flipper | What it does |
 |---|---|---|
-| Egbolt | Apps → Tools | Csillagtérkép 1289 csillaggal és csillagképekkel, bolygók, Hold, „Ma éjjel” (napnyugta, sötét ég, holdfázis), időutazás |
-| Orarend | Apps → Tools | Aktuális óra, visszaszámlálás a csengőig, napi lista, páros/páratlan hét, események |
-| Alhalo kalkulator | Apps → Tools | IPv4 alhálózat: hálózat, szórási cím, gépek, maszk, wildcard, típus |
-| Szokartya | Apps → Tools | Tanulókártyák Leitner-dobozokkal, 4 beépített pakli + saját paklik |
-| Bitjatek | Apps → Games | 60 mp-es számrendszer-gyakorló (Dec→Bin, Hex→Bin, Bin→Hex) |
-| Leszallo | Apps → Games | Leszállóegység: dőlés, hajtómű, üzemanyag, szorzós leszállóhelyek |
-| Kabelrendezo | Apps → Games | Hálózati fejtörő: forgasd a kábeleket, amíg minden gép eléri a szervert |
-| Reflex | Apps → Games | Reakcióidő-mérő és kétszemélyes párbaj |
-| Barlang | Apps → Games | Egygombos barlangrepülés |
-| Jelvadasz | Apps → Sub-GHz | Térerő-grafikon és Geiger-hang adó kereséséhez (csak vesz) |
-| Alvasidozito | Apps → Infrared | A kiválasztott távirányító-gombot a beállított idő múlva küldi el |
+| Egbolt (Sky) | Apps → Tools | Star map with 1289 stars and constellations, planets, the Moon, "Tonight" view (sunset, dark sky, moon phase), time travel |
+| Orarend (Timetable) | Apps → Tools | Current lesson, countdown to the bell, daily list, even/odd weeks, events |
+| Alhalo (Subnet calculator) | Apps → Tools | IPv4 subnet: network, broadcast address, hosts, mask, wildcard, class |
+| Szokartya (Flashcards) | Apps → Tools | Flashcards with Leitner boxes, 4 built-in decks plus your own |
+| Bitjatek (Bit game) | Apps → Games | 60-second number system trainer (Dec→Bin, Hex→Bin, Bin→Hex) |
+| Leszallo (Lander) | Apps → Games | Lunar lander: tilt, thrust, fuel, landing pads with score multipliers |
+| Kabelrendezo (Cable puzzle) | Apps → Games | Network puzzle: rotate the cables until every computer reaches the server |
+| Reflex | Apps → Games | Reaction timer and a two-player duel |
+| Barlang (Cave) | Apps → Games | One-button cave flyer |
+| Snake | Apps → Games | Classic snake on an 8 px grid |
+| Jelvadasz (Signal hunter) | Apps → Sub-GHz | Signal strength graph with a Geiger-style sound to find a transmitter (receive only) |
+| Alvasidozito (Sleep timer) | Apps → Infrared | Sends the chosen remote button after the set time |
 
-## Fordítás és telepítés
-
-```sh
-../eszkozok/telepit.sh            # mind: fordít, ide másol, és ha a Flipper USB-n van, feltölti
-../eszkozok/telepit.sh egbolt     # csak egy app
-```
-
-## Adatfájlok az SD-kártyán
-
-- **Órarend:** `apps_data/orarend/orarend.txt`. Készítése a 9.C bot órarendjéből:
-  `python3 TOOLS/orarend/orarend_gen.py <bot-mappa> --angol B --esemeny "2027-06-15 Nyari szunet" > orarend.txt`
-  (`--db community.sqlite3` a dolgozatokat is eseményként teszi bele). Sorok: `C kezdet vég`, `N nap(1-7)`,
-  `O óra;terem`, `P páros;terem|páratlan;terem`, `E ÉÉÉÉ-HH-NN név`.
-- **Szókártya:** saját pakli = `apps_data/szokartya/<név>.txt`, soronként `kérdés;válasz` (ékezet nélkül).
-- **Égbolt:** a város a Beállítás menüben választható (alap: Budapest). A csillagadat újragenerálása:
-  `TOOLS/egbolt/adat_gen.py <d3-celestial data mappa> csillagok.h`.
-
-## Tesztelés a Flipperen a gépről
+## Build and install
 
 ```sh
-../eszkozok/flip.sh start /ext/apps/Games/barlang.fap ok wait 500 shot kep.png back back
+../tools/telepit.sh            # all apps: build, copy here, upload if the Flipper is on USB
+../tools/telepit.sh egbolt     # one app only
 ```
 
-Gombok: `up down left right ok back`, módosítók: `:long`, `:press`, `:release`, ismétlés: `'right*6'`.
-`shot -` szövegesen írja ki a képernyőt. A képernyőképek a `kepek/` mappában vannak.
+The script expects the Momentum firmware tree in `~/Momentum-Firmware` and the app sources in its `applications_user/` folder.
+
+## Data files on the SD card
+
+- **Timetable:** `apps_data/orarend/orarend.txt`. Line format: `C start end`, `N day(1-7)`, `O lesson;room`, `P even;room|odd;room`, `E YYYY-MM-DD name`. The generator `TOOLS/orarend/orarend_gen.py` builds it from my school Discord bot's timetable.
+- **Flashcards:** your own deck goes to `apps_data/szokartya/<name>.txt`, one `question;answer` per line (no accents).
+- **Sky:** choose the city in the Settings menu (default: Budapest). To regenerate the star data: `TOOLS/egbolt/adat_gen.py <d3-celestial data folder> csillagok.h`.
+
+## Testing on the Flipper from the computer
+
+```sh
+../tools/flip.sh start /ext/apps/Games/barlang.fap ok wait 500 shot screen.png back back
+```
+
+Buttons: `up down left right ok back`. Modifiers: `:long`, `:press`, `:release`. Repeat: `'right*6'`. `shot -` prints the screen as text. Screenshots are in the `kepek/` folder.
