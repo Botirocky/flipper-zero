@@ -1,0 +1,30 @@
+20-21;FTP (fajlatvitel)
+22;SSH (titkositott tavoli parancssor)
+23;Telnet (titkositatlan tavoli parancssor)
+25;SMTP (levelkuldes)
+53;DNS (nevfeloldas)
+67-68;DHCP (automatikus IP-kiosztas)
+69;TFTP (egyszeru fajlatvitel)
+80;HTTP (web, titkositatlan)
+110;POP3 (levelletoltes)
+123;NTP (idoszinkron)
+143;IMAP (levelezes a szerveren)
+161;SNMP (halozatfelugyelet)
+389;LDAP (cimtar)
+443;HTTPS (web, titkositott)
+445;SMB (Windows fajlmegosztas)
+465;SMTPS (titkositott levelkuldes)
+514;Syslog (naplogyujtes)
+587;SMTP submission (levelbekuldes)
+631;IPP (nyomtatas)
+993;IMAPS (titkositott IMAP)
+995;POP3S (titkositott POP3)
+1194;OpenVPN
+1883;MQTT (IoT uzenetek)
+3306;MySQL / MariaDB
+3389;RDP (Windows tavoli asztal)
+5432;PostgreSQL
+5900;VNC (tavoli asztal)
+6379;Redis
+8080;HTTP proxy / alternativ web
+51820;WireGuard VPN

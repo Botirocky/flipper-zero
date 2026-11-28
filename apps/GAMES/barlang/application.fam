@@ -1,0 +1,14 @@
+App(
+    appid="barlang",
+    name="Barlang",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="barlang_app",
+    requires=["gui", "notification"],
+    stack_size=2 * 1024,
+    fap_category="Games",
+    fap_icon="barlang_10px.png",
+    fap_description="Egygombos barlangrepules: tartsd nyomva az OK-t az emelkedeshez, es ne erj a falhoz.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

@@ -1,0 +1,38 @@
+ls;mappa tartalmanak listazasa
+cd;mappavaltas
+pwd;az aktualis mappa kiirasa
+cp;masolas
+mv;athelyezes vagy atnevezes
+rm;torles
+mkdir;mappa letrehozasa
+rmdir;ures mappa torlese
+cat;fajl tartalmanak kiirasa
+less;fajl lapozhato megnezese
+head;a fajl elso sorai
+tail;a fajl utolso sorai
+grep;szoveg keresese fajlokban
+find;fajlok keresese
+chmod;jogosultsagok allitasa
+chown;tulajdonos allitasa
+sudo;parancs futtatasa rendszergazdakent
+ps;futo folyamatok listaja
+top;folyamatok elo figyelese
+kill;folyamat leallitasa
+df;lemezek szabad helye
+du;mappak helyfoglalasa
+free;memoriahasznalat
+ip a;halozati cimek kiirasa
+ping;elerhetoseg tesztelese
+ssh;titkositott tavoli bejelentkezes
+scp;fajlmasolas SSH-n at
+tar;archivum keszitese es kibontasa
+systemctl;szolgaltatasok kezelese
+journalctl;rendszernaplo olvasasa
+man;parancs kezikonyve
+echo;szoveg kiirasa
+touch;ures fajl letrehozasa
+ln -s;szimbolikus link keszitese
+wc;sorok, szavak, bajtok szamolasa
+sort;sorok rendezese
+uniq;ismetlodo sorok szurese
+history;korabbi parancsok listaja

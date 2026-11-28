@@ -1,0 +1,16 @@
+App(
+    appid="park",
+    name="Park",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="park_app",
+    requires=[
+        "gui",
+        "notification",
+    ],
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_description="Botirocky szerverpark: taviranyito a WiFi Devboardon at, dokkolva kulcsolvaso es radiofigyelo a Pi-nek.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

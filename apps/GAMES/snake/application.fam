@@ -1,0 +1,11 @@
+App(
+    appid="snake_own",
+    name="Snake",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="snake_app",
+    stack_size=2 * 1024,
+    fap_category="Games",
+    fap_description="Classic Snake game for Flipper Zero",
+    fap_author="Botond",
+    fap_version="1.0",
+)

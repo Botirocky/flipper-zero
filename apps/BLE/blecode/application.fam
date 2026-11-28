@@ -1,0 +1,9 @@
+App(
+    appid="blecode",
+    name="BLE Code",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="blecode_app",
+    requires=["bt"],
+    stack_size=2 * 1024,
+    fap_category="Bluetooth",
+)

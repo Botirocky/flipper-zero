@@ -1,0 +1,14 @@
+App(
+    appid="bitjatek",
+    name="Bitjatek",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="bitjatek_app",
+    requires=["gui", "notification"],
+    stack_size=2 * 1024,
+    fap_category="Games",
+    fap_icon="bitjatek_10px.png",
+    fap_description="Szamrendszer-gyakorlo: 60 masodperc alatt minel tobb decimalis, hexa es binaris atvaltas.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

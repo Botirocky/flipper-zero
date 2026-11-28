@@ -1,0 +1,14 @@
+App(
+    appid="jelvadasz",
+    name="Jelvadasz",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="jelvadasz_app",
+    requires=["gui", "notification"],
+    stack_size=2 * 1024,
+    fap_category="Sub-GHz",
+    fap_icon="jelvadasz_10px.png",
+    fap_description="Radiojel-kereso: terero-grafikon es Geiger-szeru hang, hogy megtalald, honnan jon egy ado jele. Csak vesz.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

@@ -1,0 +1,15 @@
+App(
+    appid="szokartya",
+    name="Szokartya",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="szokartya_app",
+    requires=["gui"],
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_icon="szokartya_10px.png",
+    fap_description="Tanulokartyak Leitner-dobozokkal: sajat paklik az SD-kartyarol, a nehez kartyak tobbszor jonnek.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+    fap_file_assets="paklik",
+)

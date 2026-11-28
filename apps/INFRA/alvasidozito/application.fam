@@ -1,0 +1,14 @@
+App(
+    appid="alvasidozito",
+    name="Alvasidozito",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="alvasidozito_app",
+    requires=["gui", "dialogs", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Infrared",
+    fap_icon="alvasidozito_10px.png",
+    fap_description="Infra idozito: a kivalasztott taviranyito-gombot a beallitott ido mulva kuldi el, peldaul kikapcsolja a tevet.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

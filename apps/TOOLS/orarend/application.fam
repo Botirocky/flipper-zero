@@ -1,0 +1,14 @@
+App(
+    appid="orarend",
+    name="Orarend",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="orarend_app",
+    requires=["gui"],
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_icon="orarend_10px.png",
+    fap_description="Iskolai orarend: aktualis ora, visszaszamlalas a csengoig, napi lista, esemenyek.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

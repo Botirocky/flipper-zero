@@ -1,0 +1,14 @@
+App(
+    appid="reflex",
+    name="Reflex",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="reflex_app",
+    requires=["gui", "notification"],
+    stack_size=2 * 1024,
+    fap_category="Games",
+    fap_icon="reflex_10px.png",
+    fap_description="Reakcioido-mero egyedul, vagy ketszemelyes parbaj a bal es jobb gombbal.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

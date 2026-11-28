@@ -1,0 +1,48 @@
+network;halozat
+wireless;vezetek nelkuli
+password;jelszo
+username;felhasznalonev
+keyboard;billentyuzet
+screen;kepernyo
+power supply;tapegyseg
+motherboard;alaplap
+hard drive;merevlemez
+storage;tarhely
+backup;biztonsagi mentes
+restore;visszaallitas
+firewall;tuzfal
+router;utvalaszto
+switch;kapcsolo
+cable;kabel
+plug;dugo
+socket;aljzat
+server;kiszolgalo
+client;ugyfel (kliens)
+database;adatbazis
+file;fajl
+folder;mappa
+download;letoltes
+upload;feltoltes
+update;frissites
+install;telepites
+remove;eltavolitas
+settings;beallitasok
+device;eszkoz
+software;szoftver (program)
+hardware;hardver (gepelem)
+bug;programhiba
+feature;funkcio (kepesseg)
+source code;forraskod
+compile;forditas (kodbol programot)
+loop;ciklus
+variable;valtozo
+function;fuggveny
+array;tomb
+string;karakterlanc
+integer;egesz szam
+boolean;logikai ertek
+condition;feltetel
+error;hiba
+warning;figyelmeztetes
+permission;jogosultsag
+encryption;titkositas

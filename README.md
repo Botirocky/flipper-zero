@@ -1,6 +1,6 @@
 # Flipper Zero
 
-My Flipper Zero projects in one place. The code lives in the repositories below.
+My Flipper Zero projects in one place: my own apps and dev tools are in this repo, the firmware and the BadUSB scripts have their own repositories.
 
 ## Projects
 
@@ -8,6 +8,33 @@ My Flipper Zero projects in one place. The code lives in the repositories below.
 |---|---|
 | [botirocky-fw](https://github.com/Botirocky/botirocky-fw) | Custom firmware based on [Momentum](https://github.com/Next-Flip/Momentum-Firmware): own branding, desktop animations, asset packs and apps |
 | [flipper-badusb](https://github.com/Botirocky/flipper-badusb) | BadUSB scripts that work as quick launchers on my own Linux laptop (terminal, network scan, system info) |
+
+## Apps in this repo
+
+Source code and prebuilt `.fap` files for my own apps, in [`apps/`](apps). Details (in Hungarian): [`apps/README.md`](apps/README.md).
+
+| App | Category | What it does |
+|---|---|---|
+| Egbolt | Tools | Star map with 1289 stars, constellations, planets and the Moon; tonight's sky, sunset, moon phase |
+| Orarend | Tools | School timetable: current lesson, countdown to the bell, daily list |
+| Alhalo | Tools | IPv4 subnet calculator |
+| Szokartya | Tools | Flashcards with Leitner boxes, built-in and custom decks |
+| Bitjatek, Leszallo, Kabelrendezo, Reflex, Barlang, Snake | Games | Number systems trainer, lunar lander, cable puzzle, reaction timer, cave flyer, snake |
+| Jelvadasz | Sub-GHz | Signal strength graph with a Geiger-style sound for finding a transmitter (receive only) |
+| Alvasidozito | Infrared | Sends a chosen IR remote button after a timer |
+| BLE Scanner, BLE Chat, BLE Code | BLE | Bluetooth LE experiments |
+| wifi_recon | WiFi | ESP32 WiFi scanner over UART |
+| park | GPIO / WiFi | Remote control for my home server rack |
+
+Screenshots: [`apps/kepek/`](apps/kepek).
+
+## Tools
+
+[`tools/`](tools) holds the helper scripts I use while developing apps:
+
+- `telepit.sh [app…]` builds the apps with the Momentum `fbt`, copies them here and uploads them if a Flipper is connected over USB.
+- `flip.sh` drives the Flipper over RPC: it starts an app, presses buttons and takes screenshots. Run `proto_gen.sh` first to generate the protobuf modules.
+- `ikon_gen.py` makes 10x10 app icons from ASCII drawings.
 
 ## Botirocky FW highlights
 

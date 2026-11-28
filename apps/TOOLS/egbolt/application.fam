@@ -1,0 +1,14 @@
+App(
+    appid="egbolt",
+    name="Egbolt",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="egbolt_app",
+    requires=["gui"],
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_icon="egbolt_10px.png",
+    fap_description="Csillagterkep 1289 csillaggal es csillagkepekkel, bolygok, Hold, kel-nyugszik idok.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

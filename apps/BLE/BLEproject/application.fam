@@ -1,0 +1,8 @@
+App(
+    appid="ble_chat",
+    name="BLE Chat",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="ble_chat_app",
+    stack_size=2 * 1024,
+    fap_category="Bluetooth",
+)

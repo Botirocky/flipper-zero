@@ -1,0 +1,14 @@
+App(
+    appid="alhalo",
+    name="Alhalo kalkulator",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="alhalo_app",
+    requires=["gui"],
+    stack_size=2 * 1024,
+    fap_category="Tools",
+    fap_icon="alhalo_10px.png",
+    fap_description="IPv4 alhalozat-kalkulator: halozat, szorasi cim, gepek, maszk, wildcard, tipus.",
+    fap_author="Botirocky",
+    fap_version=(1, 0),
+    sources=["*.c"],
+)

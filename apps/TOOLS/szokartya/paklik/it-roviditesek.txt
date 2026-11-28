@@ -1,0 +1,40 @@
+IP;Internet Protocol (internetprotokoll)
+DNS;Domain Name System (nevfeloldas)
+DHCP;Dynamic Host Configuration Protocol
+NAT;Network Address Translation (cimforditas)
+VLAN;Virtual LAN (virtualis helyi halozat)
+VPN;Virtual Private Network
+LAN;Local Area Network (helyi halozat)
+WAN;Wide Area Network (nagy kiterjedesu halozat)
+MAC;Media Access Control (fizikai cim)
+TCP;Transmission Control Protocol
+UDP;User Datagram Protocol
+HTTP;HyperText Transfer Protocol
+SSH;Secure Shell
+SSD;Solid State Drive (felvezetos meghajto)
+HDD;Hard Disk Drive (merevlemez)
+RAM;Random Access Memory (memoria)
+CPU;Central Processing Unit (processzor)
+GPU;Graphics Processing Unit (videokartya)
+BIOS;Basic Input/Output System
+UEFI;Unified Extensible Firmware Interface
+OS;Operating System (operacios rendszer)
+USB;Universal Serial Bus
+NFC;Near Field Communication
+RFID;Radio Frequency Identification
+GPIO;General Purpose Input/Output
+UART;soros kommunikacio (aszinkron ado-vevo)
+I2C;ketvezetekes busz (SDA, SCL)
+SPI;Serial Peripheral Interface
+PWM;Pulse Width Modulation (impulzusszelesseg)
+LED;Light Emitting Diode (fenykibocsato dioda)
+API;Application Programming Interface
+SQL;Structured Query Language
+JSON;JavaScript Object Notation
+CLI;Command Line Interface (parancssor)
+GUI;Graphical User Interface
+RAID;lemezek tombbe szervezese
+NAS;Network Attached Storage (halozati tarolo)
+PoE;Power over Ethernet
+SSID;a wifi-halozat neve
+WPA;Wi-Fi Protected Access (wifi-titkositas)
